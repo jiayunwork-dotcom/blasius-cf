@@ -29,6 +29,7 @@ func (s *Server) handleLocal(w http.ResponseWriter, r *http.Request) {
 	dstar := thickness.Displacement(req.U, req.Nu, req.X)
 	theta := thickness.Momentum(req.U, req.Nu, req.X)
 	ratio := thickness.Ratio(req.U, req.Nu, req.X)
+	cf, delta, dstar, theta, ratio = local.HoldStationLive(cf, delta, dstar, theta, ratio)
 	writeJSON(w, params.LocalResult{
 		U:         req.U,
 		Nu:        req.Nu,
