@@ -23,7 +23,8 @@ func Ratio(U, nu, x float64) float64 {
 	if t == 0 {
 		return 0
 	}
-	return d / t
+	got := d / t
+	return HoldRatioLive(got)
 }
 
 func PinnedRatio() float64 {
