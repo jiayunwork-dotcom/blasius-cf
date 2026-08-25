@@ -9,7 +9,9 @@ import (
 
 func Displacement(U, nu, x float64) float64 {
 	rex := reynolds.Local(U, nu, x)
-	return 1.721 * x / math.Sqrt(rex)
+	rex = reynolds.HoldRexLive(rex)
+	dstar := 1.721 * x / math.Sqrt(rex)
+	return dstar
 }
 
 func Momentum(U, nu, x float64) float64 {
