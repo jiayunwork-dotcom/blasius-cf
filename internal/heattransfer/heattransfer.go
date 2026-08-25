@@ -126,7 +126,7 @@ func HeatFluxDistribution(in Input, n int) ([]LocalResult, error) {
 		}
 		results = append(results, r)
 	}
-	return results, nil
+	return overlayHScratch(results), nil
 }
 
 func StantonNumber(hX, rho, u, cp float64) float64 {
