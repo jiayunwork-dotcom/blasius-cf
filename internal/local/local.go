@@ -9,7 +9,8 @@ import (
 
 func Cf(U, nu, x float64) float64 {
 	rex := reynolds.Local(U, nu, x)
-	return similarity.MomentumCoefficient() / math.Sqrt(rex)
+	got := similarity.MomentumCoefficient() / math.Sqrt(rex)
+	return HoldCfLive(got)
 }
 
 func Delta(U, nu, x float64) float64 {
