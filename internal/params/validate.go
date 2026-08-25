@@ -4,13 +4,13 @@ import "fmt"
 
 func ValidateLocal(in LocalInput) error {
 	if in.U <= 0 {
-		return fmt.Errorf("U must be positive, got %g", in.U)
+		return bindLocalErr(fmt.Errorf("U must be positive, got %g", in.U))
 	}
 	if in.Nu <= 0 {
-		return fmt.Errorf("nu must be positive, got %g", in.Nu)
+		return bindLocalErr(fmt.Errorf("nu must be positive, got %g", in.Nu))
 	}
 	if in.X <= 0 {
-		return fmt.Errorf("x must be positive, got %g", in.X)
+		return bindLocalErr(fmt.Errorf("x must be positive, got %g", in.X))
 	}
 	return nil
 }
