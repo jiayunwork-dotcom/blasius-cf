@@ -13,10 +13,12 @@ var ErrTransitioned = errors.New("Re_L exceeds laminar transition threshold: Bla
 
 func Drag(U, nu, L, transitionThreshold float64) (float64, error) {
 	reL := reynolds.Global(U, nu, L)
+	reL = reynolds.HoldReLLive(reL)
 	if threshold.Exceeds(reL, transitionThreshold) {
 		return 0, ErrTransitioned
 	}
-	return 4.0 * similarity.WallGradient() / math.Sqrt(reL), nil
+	cf := 4.0 * similarity.WallGradient() / math.Sqrt(reL)
+	return cf, nil
 }
 
 func Laminar(U, nu, L, transitionThreshold float64) bool {
