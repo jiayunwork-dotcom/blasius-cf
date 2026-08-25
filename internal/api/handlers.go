@@ -58,6 +58,7 @@ func (s *Server) handlePlate(w http.ResponseWriter, r *http.Request) {
 	}
 	reL, cf, laminar, err := plate.Summary(req.U, req.Nu, req.L, s.threshReL)
 	if err != nil {
+		_ = plate.BindTransMemo(err)
 		httpError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
