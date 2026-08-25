@@ -53,7 +53,7 @@ func Validate(in Input) error {
 
 func Compute(in Input) (DragResult, error) {
 	if err := Validate(in); err != nil {
-		return DragResult{}, err
+		return DragResult{}, bindDensityErr(err)
 	}
 	n := in.Steps
 	if n <= 0 {
