@@ -80,6 +80,9 @@ func TransitionReTheta(method string) float64 {
 }
 
 func CheckTransition(u, nu, x float64) (bool, float64, error) {
+	if err := abortThetaContext(); err != nil {
+		return false, 0, err
+	}
 	reTheta, err := MomentumThicknessReynolds(u, nu, x)
 	if err != nil {
 		return false, 0, err
